@@ -470,10 +470,3 @@ h1, h2, h3, h4, h5, h6, .font-heading {
 .social a:hover {
   color: #000;
 }
-
-
-/* Primary page navigation added for the Projects preview. Existing game filters are independent. */
-.portfolio-primary-links { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 16px; }
-.portfolio-primary-links a { display: inline-block; padding-bottom: 3px; color: #0d1e2d; font-weight: 600; border-bottom: 2px solid transparent; }
-.portfolio-primary-links a:hover, .portfolio-primary-links a[aria-current="page"] { color: #0d1e2d; border-bottom-color: #0d1e2d; }
-.portfolio-primary-links a:focus-visible { outline: 3px solid #2878b8; outline-offset: 4px; }
