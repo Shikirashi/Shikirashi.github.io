@@ -23,10 +23,23 @@ Extend the **existing** GitHub Pages portfolio site (`index.html`, Bootstrap 5 a
 5. Deliver short edit guide for adding projects (`image`, title, blurb, engine/platform/status and optional URL), plus actual screenshots/tests and GitHub Pages link verification; user final visual QA before declaring complete.
 
 **Codex activation prompt:** `In Shikirashi/Shikirashi.github.io (master), read tasks/PORT-GAL-001.md and tasks/PORT-PHOTO-ASSETS.md, inspect index.html and assets/css/style.css, then implement the static Projects navigation/page using only human-approved project images. Preserve existing portfolio games, downloads and deployed Web assets. Report actual page checks; do not fabricate missing screenshots.`
+## Visual direction correction — original template, not an AI-style redesign (1 November 2026)
+
+Human review rejected the first `preview/projects-page` treatment as generically AI-generated and inconsistent with the rest of the existing portfolio. Its separate identity (`projects-shell`, rounded feature cards, muted-gray background, exaggerated header, status pills, custom footer) has been **removed**.
+
+**Current implementation on this preview branch:**
+- `projects.html` is literally derived from existing `index.html` and preserves the **same original homepage header/name/role/CV arrangement**, BootstrapMade/MyPortfolio typography, AOS/vendor references, Contacts section and **exact original footer**. The only difference in the original header is a small Projects link and a right-side Games / Projects page switch using the original `.filters` styling.
+- The **project entries replace only the old hover-card grid area**. A quiet page title and four real project summaries lead into full-width, simply divided project sections. Screenshots are immediately visible with plain captions; no gigantic marketing hero, pills, badge labels, icon features, soft-shadow rounded panels, gradients, invented artwork, decorative glows or fake marketing claims.
+- `assets/css/projects.css` is a small **scoped CSS extension** for project entries only. The shared `assets/css/style.css` is restored to original content. Original home game filters, contacts and APK/Web links remain.
+- User-approved Kartikaris images are **not yet present in this GitHub repository**; accurately labeled pending image slots remain on the isolated preview branch rather than broken URLs or made-up pictures. Actual second-pass BiB and Dungeon Streamer images are loaded from pinned public GitHub URLs with **Draft for review** captions. No Gallery/Projects page on production until approved image transfer and deployment check.
+- The alternative of redesigning the entire existing portfolio to match the first generic proposal was **not** chosen; keeping consistent identity and navigation is the scope decision.
+
+**Research-based review criteria:** avoid common generated-page defaults (unjustified repeated cards, generic centered hero, excessive decorative polish, disconnected page-to-page styles and interchangeable copy); use existing coherent typography and real product screenshots instead. These are visual design habits, **not proof** of what tool authored a site.
+
 ## Current review-branch implementation (1 November 2026)
 
 - Branch: `preview/projects-page`; **not merged to `master` and not deployed to GitHub Pages**.
-- Added `projects.html` and `assets/css/projects.css`, with clear Home / Projects / CV navigation and readable, responsive project panels. The original `index.html` gets a prominent Projects link; legacy Games/Web/Mobile/Desktop filtering and existing web/APK links remain intact.
+- Rebuilt `projects.html` using the original `index.html` header, contact section and footer; `assets/css/projects.css` is now minimalist, not the earlier bespoke card design. The original `index.html` adds a simple Projects link beside CV; legacy Games/Web/Mobile/Desktop filters and existing web/APK links remain intact.
 - The user approved two Kartikaris images, but actual image binary transfer to the website is still pending. In the branch layout mock, these are honest **labeled pending image slots**, NOT fake images. Only insert real approved photos when their actual files have been uploaded to the website assets folder.
 - BiB's actual second-pass overworld and combat preview images are included via pinned, real GitHub review PNG URLs, prominently labeled **review drafts awaiting approval**. Do not characterize these as final until user approves.
 - Ball Battalion uses the existing portfolio image and its existing APK link, marked as awaiting the new photo shoot. HoloGacha and Wash Your Hands use the site's already-existing images. Other game photos are listed as in-progress instead of inventing visuals.
