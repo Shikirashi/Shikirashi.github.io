@@ -23,16 +23,12 @@
   max-width: 760px;
   line-height: 1.7;
 }
-.projects-entry-meta {
-  color: #6d767d;
-  font-size: 13px;
-}
-.projects-entry-meta a, .projects-more a {
+.projects-more a {
   color: #0d1e2d;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.projects-entry-meta a:hover, .projects-more a:hover { color: #2478a8; }
+.projects-more a:hover { color: #2478a8; }
 .projects-photo-row { margin-top: 18px; }
 .projects-photo-row figure { margin-bottom: 18px; }
 .projects-photo-row img {
@@ -40,11 +36,6 @@
   height: auto;
   display: block;
   background: #111;
-}
-.projects-photo-row figcaption {
-  font-size: 13px;
-  margin-top: 8px;
-  color: #6d767d;
 }
 .projects-image-pending {
   min-height: 160px;
@@ -69,7 +60,6 @@
 .projects-in-progress { font-size: 13px; color: #6d767d; }
 @media (max-width: 767px) {
   .projects-entry { padding: 26px 0; }
-  .projects-entry-meta { margin-top: 0; margin-bottom: 5px; }
   .projects-entry h3 { font-size: 24px; }
   .projects-title { font-size: 30px; }
   .projects-photo-row { margin-top: 12px; }
