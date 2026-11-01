@@ -58,9 +58,9 @@
         itemSelector: '.item',
       });
 
-      let portfolioFilters = select('#filters a', true);
+      let portfolioFilters = select('#filters a[data-filter]', true);
 
-      on('click', '#filters a', function(e) {
+      on('click', '#filters a[data-filter]', function(e) {
         e.preventDefault();
         portfolioFilters.forEach(function(el) {
           el.classList.remove('active');
