@@ -7,6 +7,18 @@
 <title>MAKOGI · ADU SAKTI</title>
 <script>
 if(new URLSearchParams(window.location.search).has('play')) document.documentElement.dataset.mode='play';
+if(document.documentElement.dataset.mode!=='play'){
+  let preferred;
+  try{preferred=localStorage.getItem('makogi.adu-sakti.rules-language')}catch{}
+  if(preferred!=='id'&&preferred!=='en'){
+    let zone='';
+    try{zone=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch{}
+    const locale=navigator.language||'';
+    preferred=/^Asia\/(Jakarta|Pontianak|Makassar|Ujung_Pandang|Jayapura)$/i.test(zone)||/^(id|in)(-|$)/i.test(locale)?'id':'en';
+  }
+  document.documentElement.dataset.rulesLanguage=preferred;
+  document.documentElement.lang=preferred;
+}
 try { if(localStorage.getItem('makogi.adu-sakti.theme')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#222321';} } catch {}
 </script>
 <style>
@@ -47,11 +59,23 @@ html:not([data-mode="play"]) body{overscroll-behavior:auto}
 #rules-page{width:min(100%,760px);margin:0 auto;padding:clamp(24px,6vw,64px) max(20px,env(safe-area-inset-right)) max(40px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));font-size:16px;line-height:1.75;overflow-wrap:break-word}
 #rules-page h1{font-size:clamp(28px,6vw,42px);line-height:1.2;letter-spacing:-.035em;margin:0 0 24px}
 #rules-page p{margin:0 0 16px}
+.rules-language{display:flex;justify-content:flex-end;gap:10px;margin:0 0 20px}
+.rules-language button{display:grid;place-items:center;width:54px;height:40px;padding:6px;border:1px solid var(--line);border-radius:9px;background:var(--surface);opacity:.65}
+.rules-language button[aria-pressed="true"]{border:2px solid var(--green);opacity:1}
+.rules-language button:hover{opacity:1}
+.rules-language svg{display:block;width:36px;height:24px;border-radius:3px;box-shadow:0 0 0 1px #0002}
+html:not([data-rules-language="id"]) #rules-id,html[data-rules-language="id"] #rules-en{display:none}
+html[data-rules-language="id"] .rules-language [data-rules-lang="id"],html:not([data-rules-language="id"]) .rules-language [data-rules-lang="en"]{border:2px solid var(--green);opacity:1}
 </style>
 </head>
 <body>
 <article id="rules-page" aria-labelledby="rules-title">
+<div class="rules-language" role="group" aria-label="Language / Bahasa">
+<button type="button" data-rules-lang="id" aria-label="Bahasa Indonesia" title="Bahasa Indonesia" aria-pressed="false"><svg viewBox="0 0 36 24" aria-hidden="true"><path fill="#fff" d="M0 0h36v24H0z"/><path fill="#ce1126" d="M0 0h36v12H0z"/></svg></button>
+<button type="button" data-rules-lang="en" aria-label="English (UK)" title="English (UK)" aria-pressed="true"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="9" d="M0 0l60 40M60 0L0 40"/><path stroke="#c8102e" stroke-width="3" d="M0 0l30 20M30 20l30 20M60 0L30 20M30 20L0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="7" d="M30 0v40M0 20h60"/></svg></button>
+</div>
 <h1 id="rules-title">MAKOGI: ADU SAKTI</h1>
+<div id="rules-en" lang="en">
 <p>Adu Sakti is a two-player card game played using MAKOGI cards. Each card belongs to one of five KELAS, numbered 1 through 5. Each player prepares a deck of exactly five cards. The sum of their KELAS values must not exceed 15. More than one card of the same KELAS may be included, provided the deck remains within this limit. A deck does not need to use all 15 points.</p>
 <p>For example, a deck containing cards of KELAS 1, 2, 3, 4 and 5 has a total value of 15 and is valid. A deck containing cards of KELAS 2, 2, 3, 4 and 4 also has a total value of 15 and is valid. A deck containing cards of KELAS 3, 3, 4, 4 and 5 has a total value of 19 and is not valid.</p>
 <p>Before the match begins, both players reveal their complete decks to each other. After both players have seen the cards, they conceal their hands. Each player may remember the cards in the opposing deck and use that information throughout the match.</p>
@@ -59,7 +83,30 @@ html:not([data-mode="play"]) body{overscroll-behavior:auto}
 <p>The player whose revealed card has the higher KELAS wins the round and receives one point. If both revealed cards have the same KELAS, the round is a draw and neither player receives a point. Both revealed cards are removed from their respective hands regardless of the outcome. A card that has been played cannot be played again during the same match.</p>
 <p>The next round begins with the remaining cards. This process continues until all five rounds have been completed and neither player has any cards left. The player with the greater number of round wins is the winner of the match. If both players have won the same number of rounds, the match ends in a draw.</p>
 <p>For a new match, both players prepare their five-card decks again according to the same deck construction rules. All five rounds are played even if one player has already secured enough round wins to win the match.</p>
+</div>
+<div id="rules-id" lang="id">
+<p>Adu Sakti adalah permainan kartu untuk dua pemain yang menggunakan kartu MAKOGI. Setiap kartu termasuk dalam salah satu dari lima KELAS, yaitu KELAS 1 sampai 5. Setiap pemain menyiapkan satu dek yang berisi tepat lima kartu. Jumlah nilai KELAS seluruh kartu tidak boleh melebihi 15. Pemain boleh menggunakan lebih dari satu kartu dengan KELAS yang sama, selama jumlah nilainya tidak melebihi batas tersebut. Pemain tidak wajib menggunakan seluruh 15 poin.</p>
+<p>Sebagai contoh, dek yang berisi kartu KELAS 1, 2, 3, 4, dan 5 memiliki jumlah nilai 15 dan diperbolehkan. Dek yang berisi kartu KELAS 2, 2, 3, 4, dan 4 juga memiliki jumlah nilai 15 dan diperbolehkan. Dek yang berisi kartu KELAS 3, 3, 4, 4, dan 5 memiliki jumlah nilai 19 sehingga tidak diperbolehkan.</p>
+<p>Sebelum pertandingan dimulai, kedua pemain memperlihatkan seluruh isi dek masing-masing kepada lawan. Setelah kedua pemain melihat kartu lawan, masing-masing menyembunyikan kartu di tangannya. Pemain boleh mengingat kartu-kartu lawan dan menggunakan informasi tersebut untuk menyusun strategi selama pertandingan.</p>
+<p>Satu pertandingan terdiri dari lima ronde. Pada awal setiap ronde, masing-masing pemain memilih satu kartu secara rahasia dari kartu yang masih ada di tangannya. Pemain tidak boleh melihat kartu pilihan lawan sebelum menetapkan kartu pilihannya sendiri. Setelah kedua pemain menetapkan pilihan, kedua kartu dibuka secara bersamaan.</p>
+<p>Pemain yang membuka kartu dengan KELAS lebih tinggi memenangkan ronde dan memperoleh satu poin. Jika kedua kartu memiliki KELAS yang sama, ronde berakhir seri dan kedua pemain tidak memperoleh poin. Kedua kartu yang telah dibuka dikeluarkan dari tangan masing-masing pemain, apa pun hasil ronde tersebut. Kartu yang sudah dimainkan tidak boleh digunakan kembali dalam pertandingan yang sama.</p>
+<p>Ronde berikutnya dimulai dengan kartu yang tersisa. Proses ini berlanjut hingga kelima ronde selesai dan kedua pemain tidak memiliki kartu tersisa. Pemain yang memenangkan lebih banyak ronde menjadi pemenang pertandingan. Jika jumlah ronde yang dimenangkan kedua pemain sama, pertandingan berakhir seri.</p>
+<p>Untuk pertandingan baru, kedua pemain kembali menyiapkan dek berisi lima kartu sesuai aturan penyusunan dek yang sama. Kelima ronde tetap harus dimainkan meskipun salah satu pemain sudah memperoleh cukup kemenangan ronde untuk memastikan kemenangan pertandingan.</p>
+</div>
 </article>
+<script>
+if(document.documentElement.dataset.mode!=='play'){
+  const root=document.documentElement;
+  const buttons=[...document.querySelectorAll('[data-rules-lang]')];
+  function applyRulesLanguage(lang,remember=false){
+    root.dataset.rulesLanguage=lang;root.lang=lang;
+    for(const button of buttons)button.setAttribute('aria-pressed',String(button.dataset.rulesLang===lang));
+    if(remember){try{localStorage.setItem('makogi.adu-sakti.rules-language',lang)}catch{}}
+  }
+  applyRulesLanguage(root.dataset.rulesLanguage==='id'?'id':'en');
+  for(const button of buttons)button.addEventListener('click',()=>applyRulesLanguage(button.dataset.rulesLang,true));
+}
+</script>
 <main class="app" id="app"></main><div id="overlay"></div><div id="announce" class="sr-only" aria-live="polite"></div>
 <script>
 'use strict';
