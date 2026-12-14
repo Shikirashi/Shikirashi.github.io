@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#eee9df">
 <title>MAKOGI · ADU SAKTI</title>
 <script>
+if(new URLSearchParams(window.location.search).has('play')) document.documentElement.dataset.mode='play';
 try { if(localStorage.getItem('makogi.adu-sakti.theme')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#222321';} } catch {}
 </script>
 <style>
@@ -38,11 +39,31 @@ try { if(localStorage.getItem('makogi.adu-sakti.theme')==='dark'){document.docum
 :root[data-theme="dark"] .card[data-value="3"]{color:#906b2f}
 :root[data-theme="dark"] .card[data-value="2"]{color:#3f7160}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Default URL displays only the rules document. */
+html:not([data-mode="play"]) #app{display:none}
+html[data-mode="play"] #rules-page{display:none}
+html:not([data-mode="play"]) body{overscroll-behavior:auto}
+#rules-page{width:min(100%,760px);margin:0 auto;padding:clamp(24px,6vw,64px) max(20px,env(safe-area-inset-right)) max(40px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));font-size:16px;line-height:1.75;overflow-wrap:break-word}
+#rules-page h1{font-size:clamp(28px,6vw,42px);line-height:1.2;letter-spacing:-.035em;margin:0 0 24px}
+#rules-page p{margin:0 0 16px}
 </style>
 </head>
-<body><main class="app" id="app"></main><div id="overlay"></div><div id="announce" class="sr-only" aria-live="polite"></div>
+<body>
+<article id="rules-page" aria-labelledby="rules-title">
+<h1 id="rules-title">MAKOGI: ADU SAKTI</h1>
+<p>Adu Sakti is a two-player card game played using MAKOGI cards. Each card belongs to one of five KELAS, numbered 1 through 5. Each player prepares a deck of exactly five cards. The sum of their KELAS values must not exceed 15. More than one card of the same KELAS may be included, provided the deck remains within this limit. A deck does not need to use all 15 points.</p>
+<p>For example, a deck containing cards of KELAS 1, 2, 3, 4 and 5 has a total value of 15 and is valid. A deck containing cards of KELAS 2, 2, 3, 4 and 4 also has a total value of 15 and is valid. A deck containing cards of KELAS 3, 3, 4, 4 and 5 has a total value of 19 and is not valid.</p>
+<p>Before the match begins, both players reveal their complete decks to each other. After both players have seen the cards, they conceal their hands. Each player may remember the cards in the opposing deck and use that information throughout the match.</p>
+<p>A match consists of five rounds. At the beginning of each round, each player secretly chooses one card from their remaining hand. Neither player may see the card chosen by the other player before committing to their own choice. When both players have made their choices, the two selected cards are revealed simultaneously.</p>
+<p>The player whose revealed card has the higher KELAS wins the round and receives one point. If both revealed cards have the same KELAS, the round is a draw and neither player receives a point. Both revealed cards are removed from their respective hands regardless of the outcome. A card that has been played cannot be played again during the same match.</p>
+<p>The next round begins with the remaining cards. This process continues until all five rounds have been completed and neither player has any cards left. The player with the greater number of round wins is the winner of the match. If both players have won the same number of rounds, the match ends in a draw.</p>
+<p>For a new match, both players prepare their five-card decks again according to the same deck construction rules. All five rounds are played even if one player has already secured enough round wins to win the match.</p>
+</article>
+<main class="app" id="app"></main><div id="overlay"></div><div id="announce" class="sr-only" aria-live="polite"></div>
 <script>
 'use strict';
+if(document.documentElement.dataset.mode==='play'){
 const $=s=>document.querySelector(s), app=$('#app'), overlay=$('#overlay');
 const DEFAULT=[1,2,3,4,5], VALUES=[1,2,3,4,5], KEY='makogi.adu-sakti.v1';
 const sum=a=>a.reduce((x,y)=>x+(y||0),0), valid=a=>Array.isArray(a)&&a.length===5&&a.every(n=>Number.isInteger(n)&&n>=1&&n<=5)&&sum(a)<=15;
@@ -137,4 +158,5 @@ document.addEventListener('touchend',e=>{const tap=touchTap;touchTap=null;if(!ta
 document.addEventListener('click',e=>{if(suppressClick)return;const target=e.target.closest('[data-action]');if(target&&!target.disabled){action(target.dataset.action);return}if(modal)return;if(screen==='setup'){const src=e.target.closest('[data-source]');if(src){tapSource(sourceOf(src));return}const slot=e.target.closest('[data-slot]');if(slot&&selectedSource)applyDrop(selectedSource,+slot.dataset.slot)}else if(screen==='game'&&match.phase==='choose'){const hand=e.target.closest('[data-hand]');if(hand&&!hand.disabled){const i=+hand.dataset.hand;match.selected=match.selected===i?null:i;renderGame();sound('tap');app.querySelector(`[data-hand="${i}"]`)?.focus({preventScroll:true})}}});
 document.addEventListener('keydown',e=>{if(modal){if(e.key==='Escape'){e.preventDefault();if(modal==='quit'||modal==='restart')openModal('pause');else closeModal()}if(e.key==='Tab'){const buttons=[...overlay.querySelectorAll('button:not(:disabled)')],first=buttons[0],last=buttons.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}return}if(e.key==='Escape'){if(screen==='game')openModal('pause');else if(screen==='setup')action('deck-back');else if(screen!=='menu')action('menu');return}if(screen==='setup'){const slot=e.target.closest('[data-slot]');if(slot&&e.target===slot&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(selectedSource)applyDrop(selectedSource,+slot.dataset.slot)}else if(slot&&(e.key==='Delete'||e.key==='Backspace')&&draft[+slot.dataset.slot]){e.preventDefault();applyDrop({type:'slot',index:+slot.dataset.slot},null)}}});
 render();
+}
 </script></body></html>
